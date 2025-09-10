@@ -13,13 +13,6 @@ const subscribeSchema = z.object({
     email: z.string().email('Please provide a valid email address')
 });
 
-// Declare gtag function for TypeScript
-declare global {
-    interface Window {
-        gtag: (...args: any[]) => void;
-    }
-}
-
 export function EmailForm({ className = "" }) {
     const [isPending, startTransition] = React.useTransition();
     const [buttonText, setButtonText] = React.useState('Join');
@@ -41,16 +34,6 @@ export function EmailForm({ className = "" }) {
             try {
                 const result = await subscribe({ data: { ...data, source } });
 
-                // Track email signup event
-                if (typeof window !== 'undefined' && window.gtag) {
-                    window.gtag('event', 'sign_up', {
-                        method: 'email',
-                        event_category: 'engagement',
-                        event_label: `email_signup_${source}`,
-                        value: 1
-                    });
-                }
-
                 if (result.alreadySubscribed) {
                     setButtonText('Already subscribed!');
                 } else {
@@ -62,31 +45,11 @@ export function EmailForm({ className = "" }) {
             } catch (error) {
                 console.error('Submit error:', error);
 
-                // Track form submission error
-                if (typeof window !== 'undefined' && window.gtag) {
-                    window.gtag('event', 'form_submit_error', {
-                        event_category: 'engagement',
-                        event_label: 'email_signup_error',
-                        value: 0
-                    });
-                }
-
                 setButtonText('Try again');
                 setTimeout(() => setButtonText('Join'), 3000);
             }
         });
     }, [form]);
-
-    // Track form interaction
-    const handleFormFocus = React.useCallback(() => {
-        if (typeof window !== 'undefined' && window.gtag) {
-            window.gtag('event', 'form_start', {
-                event_category: 'engagement',
-                event_label: 'email_signup_start',
-                value: 1
-            });
-        }
-    }, []);
 
     return (
         <Form {...form}>
@@ -101,12 +64,11 @@ export function EmailForm({ className = "" }) {
                                     <Input
                                         type="email"
                                         placeholder="your@email.com"
-                                        className="bg-white text-black placeholder:text-stone-600 border-2 border-white rounded-none font-medium focus:border-red-300 focus:ring-0"
-                                        onFocus={handleFormFocus}
+                                        className="bg-white text-black placeholder:text-stone-600 border-2 border-white rounded-none font-medium focus:border-purple-300 focus:ring-0"
                                         {...field}
                                     />
                                 </FormControl>
-                                <FormMessage className="text-red-300 text-xs" />
+                                <FormMessage className="text-purple-300 text-xs" />
                             </FormItem>
                         )}
                     />
@@ -114,7 +76,7 @@ export function EmailForm({ className = "" }) {
                     <Button
                         type="submit"
                         disabled={isPending}
-                        className="bg-white text-red-700 hover:bg-red-50 font-bold px-6 py-2 rounded-none border-2 border-white hover:border-red-50 uppercase tracking-wide text-sm"
+                        className="bg-yellow-400 text-red-700 hover:bg-yellow-300 font-black px-6 py-2 rounded-lg border-2 border-yellow-400 hover:border-yellow-300 uppercase tracking-wide text-sm"
                     >
                         {isPending && <Loader2 className="mr-2 h-3 w-3 animate-spin" />}
                         {buttonText}

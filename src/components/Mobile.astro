@@ -5,7 +5,7 @@ import { EmailForm } from "./EmailForm";
 
 <section
     class="lg:hidden min-h-screen relative bg-gradient-to-br from-gray-50 via-stone-50 to-gray-100"
-    aria-label="Phoenix Comedy Underground showcase mobile layout"
+    aria-label="Friends With Aldo and Olivia comedy show mobile layout"
 >
     <div
         class="absolute inset-0 opacity-15 bg-[radial-gradient(circle_at_50%_50%,rgba(0,0,0,0.08)_1px,transparent_1px)] bg-[length:15px_15px]"
@@ -23,17 +23,11 @@ import { EmailForm } from "./EmailForm";
             >
                 <h1>
                     <a
-                        href="https://instagram.com/phoenixcomedyunderground"
+                        href="https://instagram.com/friendswithaldoandolivia"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-2 text-red-700 hover:text-red-600 transition-colors duration-300"
-                        aria-label="Follow Phoenix Comedy Underground on Instagram"
-                        onclick="gtag('event', 'click', {
-                            event_category: 'social',
-                            event_label: 'instagram_mobile_header',
-                            custom_parameter_1: localStorage.getItem('qrSource') || 'direct',
-                            value: 1
-                        })"
+                        class="inline-flex items-center gap-2 text-purple-700 hover:text-purple-600 transition-colors duration-300"
+                        aria-label="Follow Friends With Aldo and Olivia on Instagram"
                     >
                         <svg
                             class="w-4 h-4 transition-transform duration-200 hover:scale-110"
@@ -49,7 +43,7 @@ import { EmailForm } from "./EmailForm";
                         <span
                             class="text-sm font-medium uppercase tracking-wider"
                         >
-                            @phoenixcomedyunderground
+                            @friendswithaldoandolivia
                         </span>
                     </a>
                 </h1>
@@ -67,8 +61,8 @@ import { EmailForm } from "./EmailForm";
                     </div>
                     <figure class="relative">
                         <img
-                            src="/cornish-pasty-08-06-2025.png"
-                            alt="Phoenix Comedy Underground Standup Showcase - August 6, 2025 at Cornish Pasty Co. Doors 7:30 PM, Show 8:00 PM. 21+ event featuring underground comedy talent"
+                            src="/show-flyer.png"
+                            alt="Friends With Aldo and Olivia comedy show - September 27, 2025 at 11:59 PM at The Stand NYC"
                             class="w-full h-auto object-contain rounded-lg shadow-xl max-h-[65vh]"
                             loading="eager"
                             width="300"
@@ -76,12 +70,12 @@ import { EmailForm } from "./EmailForm";
                         />
                     </figure>
                     <div
-                        class="absolute -top-2 left-8 w-10 h-5 bg-red-300/70 rotate-12 rounded-sm shadow-md border border-red-400/50"
+                        class="absolute -top-2 left-8 w-10 h-5 bg-purple-300/70 rotate-12 rounded-sm shadow-md border border-purple-400/50"
                         aria-hidden="true"
                     >
                     </div>
                     <div
-                        class="absolute -bottom-2 right-12 w-12 h-6 bg-red-300/70 -rotate-6 rounded-sm shadow-md border border-red-400/50"
+                        class="absolute -bottom-2 right-12 w-12 h-6 bg-purple-300/70 -rotate-6 rounded-sm shadow-md border border-purple-400/50"
                         aria-hidden="true"
                     >
                     </div>
@@ -89,17 +83,9 @@ import { EmailForm } from "./EmailForm";
                     <!-- Floating ticket button -->
                     <div class="absolute -bottom-4 -left-4">
                         <a
-                            href="https://www.eventbrite.com/e/phoenix-comedy-underground-standup-showcase-tickets-1537735421039"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="bg-red-700 text-white hover:bg-red-600 font-bold text-lg px-6 py-3 rounded-none border-4 border-red-700 hover:border-red-600 shadow-2xl transform hover:scale-105 transition-all duration-200 uppercase tracking-wide inline-block"
-                            aria-label="Get tickets for Phoenix Comedy Underground Standup Showcase on Eventbrite"
-                            onclick="gtag('event', 'click', {
-                                event_category: 'engagement',
-                                event_label: 'get_tickets_mobile',
-                                custom_parameter_1: localStorage.getItem('qrSource') || 'direct',
-                                value: 1
-                            })"
+                            href="#tickets"
+                            class="bg-purple-700 text-white hover:bg-purple-600 font-bold text-lg px-6 py-3 rounded-none border-4 border-purple-700 hover:border-purple-600 shadow-2xl transform hover:scale-105 transition-all duration-200 uppercase tracking-wide inline-block"
+                            aria-label="Get tickets for Friends With Aldo and Olivia comedy show"
                         >
                             Get Tickets
                         </a>
@@ -108,11 +94,11 @@ import { EmailForm } from "./EmailForm";
                     <!-- Event details -->
                     <div class="absolute -bottom-8 left-4">
                         <div
-                            class="text-red-700 text-xs font-medium uppercase tracking-wide bg-white/90 px-2 py-1 rounded border border-stone-300"
+                            class="text-purple-700 text-xs font-medium uppercase tracking-wide bg-white/90 px-2 py-1 rounded border border-stone-300"
                         >
-                            <time datetime="2025-08-06T19:30:00-07:00"
-                                >August 6</time
-                            > • 21+ Event
+                            <time datetime="2025-09-27T23:59:00-04:00"
+                                >September 27</time
+                            > • 11:59 PM
                         </div>
                     </div>
                 </article>
@@ -147,7 +133,7 @@ import { EmailForm } from "./EmailForm";
 
         <!-- Footer OUTSIDE of viewport height -->
         <footer
-            class="border-t-4 border-red-700 bg-red-700 text-white py-6"
+            class="border-t-4 border-red-600 bg-gradient-to-r from-red-600 to-orange-600 text-white py-6"
             style="padding-bottom: max(1.5rem, env(safe-area-inset-bottom));"
         >
             <div class="px-4">
@@ -156,16 +142,16 @@ import { EmailForm } from "./EmailForm";
                 >
                     <EmailForm client:load />
 
-                    <div class="py-3 border-t border-white/20 space-y-2">
+                    <div class="py-3 border-t border-yellow-300/30 space-y-2">
                         <a
-                            href="mailto:contact@phoenixcomedyunderground.com"
-                            class="text-white/90 hover:text-white underline text-sm block"
+                            href="mailto:contact@friendswithaldoandolivia.com"
+                            class="text-yellow-200 hover:text-yellow-100 underline text-sm block"
                         >
-                            contact@phoenixcomedyunderground.com
+                            contact@friendswithaldoandolivia.com
                         </a>
                         <a
                             href="/privacy"
-                            class="text-white/90 hover:text-white underline text-xs block"
+                            class="text-yellow-200 hover:text-yellow-100 underline text-xs block"
                         >
                             Privacy Policy
                         </a>
